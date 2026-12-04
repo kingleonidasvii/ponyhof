@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Event Photographer Berlin | Conference Photo & Video | Ponyhof</title>
-  <meta name="description" content="Berlin event photographer and conference videographer. Candid photos and reels of conferences and launches, with a recap online before the closing session.">
+  <title>Event Coverage Berlin | Photos & Recap Reels | Ponyhof</title>
+  <meta name="description" content="Event coverage in Berlin: candid photos and recap reels of conferences and launches. On a full day your recap is online before the closing session.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://ponyhof.studio/event-photography-berlin">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ponyhof.studio/event-photography-berlin">
-  <meta property="og:title" content="Event Photographer Berlin | Conference Photo & Video | Ponyhof">
-  <meta property="og:description" content="Candid event photography and conference video in Berlin. A recap online before the closing session.">
+  <meta property="og:title" content="Event Coverage Berlin | Photos & Recap Reels | Ponyhof">
+  <meta property="og:description" content="Event coverage in Berlin with candid photos and recap reels. Your recap is online before the closing session.">
   <meta property="og:image" content="https://ponyhof.studio/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,8 +23,8 @@
     {
       "@type": "Service",
       "@id": "https://ponyhof.studio/event-photography-berlin#service",
-      "name": "Event Photography Berlin",
-      "serviceType": "Event photography and conference video",
+      "name": "Event Coverage Berlin",
+      "serviceType": "Event coverage: photography and recap video",
       "provider": {
         "@type": "ProfessionalService",
         "@id": "https://ponyhof.studio/#business",
@@ -50,16 +50,16 @@
           "name": "Germany"
         }
       ],
-      "description": "Candid event photography and short form video for conferences and launches in Berlin. On a full day, a recap is online before the closing session.",
+      "description": "Event coverage for conferences and launches in Berlin: candid photos and recap reels. On a full day, a recap is online before the closing session.",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Conference packages",
+        "name": "Event coverage packages",
         "itemListElement": [
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Cover: event photo and video package",
+              "name": "Cover: event coverage package",
               "description": "4 hours with one operator. 60 edited photos, 3 reels, 2 carousels and a story set, delivered within 48 hours."
             }
           },
@@ -67,7 +67,7 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Live: event photo and video package",
+              "name": "Live: event coverage package",
               "description": "Full day with one operator. 120 edited photos, 4 reels, 3 carousels and 3 story sets plus a 90 second film. Recap online before the closing session, the rest within 24 hours."
             }
           },
@@ -75,7 +75,7 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Signature: event photo and video package",
+              "name": "Signature: event coverage package",
               "description": "Full day with two operators. 120 edited photos, 6 reels, 4 carousels and 4 story sets plus a 90 second film and a same day recap, delivered within 24 hours."
             }
           }
@@ -132,7 +132,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Event photography Berlin",
+          "name": "Event coverage Berlin",
           "item": "https://ponyhof.studio/event-photography-berlin"
         }
       ]
@@ -198,7 +198,10 @@
     .strip { gap: 40px; }
     .roll { flex: none; scroll-snap-align: start; }
     .frames { display: flex; gap: 8px; }
-    .frames img { display: block; height: 380px; width: auto; }
+    .frames img, .frames video { display: block; height: 380px; width: auto; background: #1c27b5; }
+    .frames video { aspect-ratio: 9 / 16; object-fit: cover; }
+    .group { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+    .rows + .group { margin-top: 28px; }
     .strip figcaption { font-size: 12px; margin-top: 10px; }
     .strip figcaption a { text-decoration: none; }
     .strip figcaption a:hover, .strip figcaption a:focus-visible { text-decoration: underline; }
@@ -228,7 +231,7 @@
       .top { padding: 20px var(--pad); }
       .top img { height: 30px; }
       .row { grid-template-columns: 1fr; }
-      .frames img { height: 300px; }
+      .frames img, .frames video { height: 300px; }
     }
 
     /* desktop stage: one fixed screen like the homepage, panels swap in place */
@@ -268,7 +271,8 @@
     html.stage .strip { gap: 56px; }
     html.stage .roll { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
     html.stage .frames { height: calc(100% - 30px); max-height: 640px; align-items: flex-end; }
-    html.stage .frames img { height: 100%; }
+    html.stage .frames img, html.stage .frames video { height: 100%; }
+    @media (max-height: 820px) { html.stage .row { padding: 9px 0; font-size: 13px; line-height: 1.5; } html.stage .rows + .group { margin-top: 18px; } }
     html.stage .roll:last-child { padding-right: var(--pad); }
     html.stage .row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); padding: 14px 0; }
     html.stage .panel .wrap { max-width: 760px; }
@@ -278,6 +282,12 @@
       font-size: 11px; letter-spacing: 0.06em; gap: 16px;
     }
 
+    html:not(.stage) .groups > div + div { margin-top: 32px; }
+    html.stage #book .wrap { max-width: none; }
+    html.stage .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+    html.stage .groups .row { grid-template-columns: 1fr; padding: 10px 0; }
+    html.stage .groups .rows + .group { margin-top: 0; }
+    html.stage .groups dd { font-size: 13px; line-height: 1.55; }
     @media (prefers-reduced-motion: reduce) {
       html.stage .panel, html.stage .panel.active { transition: none; }
     }
@@ -295,10 +305,10 @@
 
   <main>
     <section class="intro">
-      <h1>Event photography in Berlin</h1>
-      <p>We photograph and film conferences and launches the way they felt in the room. People talking and listening, no lineups. On a full day, your recap is online before the closing session.</p>
+      <h1>Event coverage in Berlin</h1>
+      <p>We cover conferences and launches with photos and reels, the way they felt in the room. People talking and listening, no lineups. On a full day, your recap is online before the closing session.</p>
       <div class="tabs" role="tablist" aria-label="Sections">
-        <button role="tab" id="tab-photos" aria-controls="photos" aria-selected="true">photos</button>
+        <button role="tab" id="tab-work" aria-controls="work" aria-selected="true">work</button>
         <button role="tab" id="tab-book" aria-controls="book" aria-selected="false" tabindex="-1">book</button>
         <button role="tab" id="tab-questions" aria-controls="questions" aria-selected="false" tabindex="-1">questions</button>
         <button role="tab" id="tab-contact" aria-controls="contact" aria-selected="false" tabindex="-1">contact</button>
@@ -306,12 +316,13 @@
     </section>
 
     <div class="panels">
-      <section class="panel active" id="photos" role="tabpanel" aria-labelledby="tab-photos">
-        <h2>Photos</h2>
-        <div class="strip" tabindex="0" aria-label="Event photos, scroll sideways">
+      <section class="panel active" id="work" role="tabpanel" aria-labelledby="tab-work">
+        <h2>Work</h2>
+        <div class="strip" tabindex="0" aria-label="Event photos and videos, scroll sideways">
           <figure class="roll">
             <div class="frames">
               <img src="/gtm-106.webp" alt="Speaker with a microphone talking to a seated audience at GTM Tech Week Berlin" width="1024" height="1536" fetchpriority="high">
+              <video src="/gtm-reel.mp4" poster="/gtm-reel-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Recap reel from GTM Tech Week Berlin: talks, a packed room and guests networking"></video>
               <img src="/gtm-107.webp" alt="Audience with laptops listening during a talk at GTM Tech Week Berlin" width="1086" height="1448">
               <img src="/gtm-121.webp" alt="Guest asking the speaker a question during the Q&amp;A at GTM Tech Week Berlin" width="1567" height="1768" loading="lazy">
               <img src="/gtm-97.webp" alt="GTM Tech Week banner at the venue entrance before guests arrive" width="1019" height="1811" loading="lazy">
@@ -349,7 +360,7 @@
           </dl>
           <div class="notes">
             <p>Speaker clips and extra hours can be added to any package. Send us the date and the venue and we will send you a quote.</p>
-            <p>Need a brand film instead? See <a href="/commercial-video-berlin">commercial video in Berlin</a>.</p>
+            <p>Need someone to run your Instagram too? See <a href="/social-media-berlin">social media in Berlin</a>.</p>
           </div>
         </div>
       </section>
@@ -378,7 +389,7 @@
 
   <footer class="end">
     <span>© 2026 Ponyhof</span>
-    <a href="/commercial-video-berlin">Commercial video</a>
+    <a href="/social-media-berlin">Social media</a>
     <a href="/datenschutz">Datenschutz</a>
   </footer>
 
@@ -404,6 +415,7 @@
         });
         if (on) history.replaceState(null, '', index ? '#' + panels[index].id : location.pathname);
         if (moveFocus) tabs[index].focus();
+        document.dispatchEvent(new Event('panelchange'));
       }
 
       function apply() {
@@ -423,7 +435,7 @@
         if (!root.classList.contains('stage')) return;
         e.preventDefault();
         const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-        if (panels[index].id === 'photos') {
+        if (panels[index].id === 'work') {
           const max = strip.scrollWidth - strip.clientWidth;
           if ((d > 0 && strip.scrollLeft < max - 1) || (d < 0 && strip.scrollLeft > 1)) {
             strip.scrollLeft += d;
@@ -445,6 +457,20 @@
         if (['ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); show(index + 1); }
         if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); show(index - 1); }
       });
+
+      // videos play silently only while they are on screen, and never with reduced motion
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      const vids = [...document.querySelectorAll('.frames video')];
+      if (!still.matches && 'IntersectionObserver' in window) {
+        const sync = v => {
+          if (v._onScreen && !v.closest('[inert]')) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+        };
+        const io = new IntersectionObserver(entries => entries.forEach(en => {
+          en.target._onScreen = en.isIntersecting; sync(en.target);
+        }), { threshold: 0.25 });
+        vids.forEach(v => io.observe(v));
+        document.addEventListener('panelchange', () => vids.forEach(sync));
+      }
 
       desktop.addEventListener('change', apply);
       apply();
