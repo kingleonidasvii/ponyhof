@@ -324,6 +324,17 @@
     html.stage .groups .row { grid-template-columns: 1fr; padding: 10px 0; }
     html.stage .groups .rows + .group { margin-top: 0; }
     html.stage .groups dd { font-size: 13px; line-height: 1.55; }
+    /* back to home: the homepage's triple chevron, fixed so it stays while scrolling */
+    .back {
+      position: fixed; z-index: 20; left: 8px; bottom: 12px;
+      display: block; padding: 10px; background: var(--blue); color: var(--cream); line-height: 0;
+    }
+    .back svg { width: 30px; height: 24px; display: block; }
+    html.stage .back { left: calc(var(--pad) - 10px); top: 108px; bottom: auto; background: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .back:hover svg, .back:focus-visible svg { animation: backSlide 0.5s ease-in-out infinite; }
+      @keyframes backSlide { 50% { transform: translateX(-6px); } }
+    }
     @media (prefers-reduced-motion: reduce) {
       html.stage .panel, html.stage .panel.active { transition: none; }
     }
@@ -338,10 +349,17 @@
       <a href="/impressum">Impr.</a>
     </nav>
   </header>
+  <a class="back" href="/" aria-label="Back to the homepage">
+    <svg viewBox="0 0 40 32" fill="none" aria-hidden="true">
+      <polyline points="10,2 2,16 10,30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="24,2 14,16 24,30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="38,2 28,16 38,30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
 
   <main>
     <section class="intro">
-      <h1>Social media in Berlin</h1>
+      <h1>Social media</h1>
       <p>We run Instagram and social content for local businesses and founders. We shoot and edit everything ourselves, and we can post it for you too. Our reels for St. Pauli KICKZ passed 6 million organic views.</p>
       <div class="tabs" role="tablist" aria-label="Sections">
         <button role="tab" id="tab-work" aria-controls="work" aria-selected="true">work</button>
@@ -354,7 +372,7 @@
     <div class="panels">
       <section class="panel active" id="work" role="tabpanel" aria-labelledby="tab-work">
         <h2>Work</h2>
-        <div class="strip" tabindex="0" aria-label="Video work, scroll sideways">
+        <div class="strip" tabindex="0" aria-label="Work, scroll sideways">
           <figure class="roll">
             <div class="frames">
               <video src="/kickz-v1.mp4" poster="/kickz-v1-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Reel for St. Pauli KICKZ: close up of pink adidas basketball shoes on court"></video>
@@ -369,6 +387,13 @@
               <video src="/lovelee-video2.mp4" poster="/lovelee-video2-poster.jpg" width="720" height="1264" muted loop playsinline preload="none" aria-label="Short clip for Lovelee: the artist standing on a rooftop in Berlin"></video>
             </div>
             <figcaption><a href="/lovelee">lovelee, over 2.1 million organic views</a></figcaption>
+          </figure>
+          <figure class="roll">
+            <div class="frames">
+              <img src="/nancy-mykoff-street.jpg" alt="Portrait of historian Dr. Nancy Mykoff laughing on a sunny city street" width="1066" height="1600" loading="lazy">
+              <img src="/nancy-mykoff-window.jpg" alt="Dr. Nancy Mykoff reading a newspaper by a window with hanging lemons" width="1066" height="1600" loading="lazy">
+            </div>
+            <figcaption><a href="https://nancymykoff.com/" target="_blank" rel="noopener">dr. nancy mykoff, portraits and website</a></figcaption>
           </figure>
           <figure class="roll">
             <div class="frames">
@@ -517,5 +542,6 @@
       apply();
     })();
   </script>
+  <script>try{sessionStorage.setItem('ph-seen','1')}catch(e){}</script>
 </body>
 </html>

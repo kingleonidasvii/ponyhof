@@ -98,6 +98,7 @@
       transition: opacity 0.35s ease;
     }
     #loader-dots.fade-out { opacity: 0; }
+    html.seen #loader { display: none; }
     #loader-dots {
       font-family: 'Space Mono', monospace;
       font-size: clamp(28px, 4vw, 56px);
@@ -784,6 +785,7 @@
       .dog-ear { font-size: 8px; padding: 2px 6px; }
     }
   </style>
+  <script>try{if(sessionStorage.getItem('ph-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body>
 
@@ -851,8 +853,8 @@
   </main>
 
   <footer class="site-links" id="site-links">
-    <a href="/social-media-berlin">Social media Berlin</a>
-    <a href="/event-photography-berlin">Event coverage Berlin</a>
+    <a href="/social-media-berlin">Social media</a>
+    <a href="/event-photography-berlin">Event coverage</a>
     <a href="/datenschutz">Datenschutz</a>
   </footer>
   <button class="scroll-hint" id="scroll-hint" type="button" aria-label="Show more links" aria-controls="site-links">
@@ -1304,6 +1306,27 @@
       const main = document.querySelector('main');
       const seq = ['.', '..', '...', '..', '.', '..', '...', '..', '.', '..', '...'];
       let i = 0;
+      // the dots only play on the first visit of a browsing session
+      let seen = false;
+      try { seen = !!sessionStorage.getItem('ph-seen'); sessionStorage.setItem('ph-seen', '1'); } catch (e) {}
+      if (seen) {
+        loader.style.display = 'none';
+        // wait one tick so the rest of this script (typewriteNav and friends) is defined
+        setTimeout(() => {
+          nav.classList.add('visible');
+          main.style.opacity = '1';
+          typewriteNav();
+          restoreFromHash();
+        }, 0);
+        setTimeout(() => {
+          document.querySelector('.corner-shape').classList.add('visible');
+          const cv = document.getElementById('corner-video');
+          cv.muted = true;
+          cv.volume = 0;
+          cv.play().catch(() => {});
+        }, 1150);
+        return;
+      }
       function nextDot() {
         dotsEl.textContent = seq[i++];
         if (i < seq.length) setTimeout(nextDot, 150);
